@@ -66,7 +66,13 @@ const AdminBlogs = ({ uploadImage }) => {
                 cover_image: imageUrl,
                 slug: blogForm.slug || slugify(blogForm.title),
                 published_at: new Date().toISOString(),
-                author_id: profile.id // Explicitly set author_id
+                author_id: profile.id,
+                tags: Array.isArray(blogForm.tags)
+                    ? blogForm.tags
+                    : (blogForm.tags || "")
+                        .split(",")
+                        .map((t) => t.trim())
+                        .filter(Boolean)
             };
 
             console.log("Submitting Blog Payload:", payload);

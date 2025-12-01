@@ -27,18 +27,9 @@ const Signup = () => {
 
     const { email, password, name, branch, year, rollNo, phone } = formData;
 
-    // Use environment variable for site URL
-    // IMPORTANT: In production, VITE_SITE_URL must be set to your actual domain (e.g., https://yourdomain.com)
-    // For development, it will fallback to window.location.origin (localhost)
-    const siteUrl = import.meta.env.VITE_SITE_URL || window.location.origin;
-    
-    // Ensure the URL doesn't have a trailing slash
+    const envSiteUrl = import.meta.env.VITE_SITE_URL || (import.meta.env.PROD ? 'https://ecellrepo.vercel.app' : '');
+    const siteUrl = envSiteUrl || window.location.origin;
     const cleanSiteUrl = siteUrl.replace(/\/$/, '');
-    
-    // Warn in console if using localhost in production mode
-    if (import.meta.env.PROD && !import.meta.env.VITE_SITE_URL) {
-      console.warn('WARNING: VITE_SITE_URL is not set in production. Email verification links may not work correctly.');
-    }
     
     const { data, error } = await supabase.auth.signUp({
       email,
