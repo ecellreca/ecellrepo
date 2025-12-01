@@ -10,7 +10,7 @@ const navLinks = [
   { label: "About", to: "/about" },
   { label: "Team", to: "/team" },
   { label: "Gallery", to: "/gallery" },
-  { label: "Blog", to: "/blog" },
+  { label: "Blogs", to: "/blog" },
   { label: "Events", to: "/events" }
 ];
 
